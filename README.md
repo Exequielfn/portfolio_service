@@ -146,35 +146,25 @@ flowchart LR
 
 ### 2) Frontend with Flet
 
-A small Flet app provides the client UI and calls the API.
+`frontend.py` implements the client UI and calls the API.
 
-- Inputs: `Risk_level`, `max_weight`, CSV file picker (optional).
+- Design: light **terminal-style** interface (white background, blue details, monospace text, input/output panels).
+- Inputs: `Risk_level`, `max_weight`, CSV file picker (optional; falls back to the bundled CSV).
 - Output: weights table, return/volatility/Sharpe summary, error messages.
-- Example skeleton:
+- Runs as a Flet web app (port `8550` by default), separate from the API.
 
-```python
-# frontend_flet.py (proposed)
-import flet as ft
-import requests
+Run separately (with the API already running):
 
-API_URL = "https://<api-host>/optimize-portfolio"
+```powershell
+# terminal 1: API
+..\.venv\Scripts\python.exe -m uvicorn app:app --host 0.0.0.0 --port 8000
 
-def main(page: ft.Page):
-    risk = ft.TextField(label="Risk level (annual vol, e.g. 0.20)")
-    max_w = ft.TextField(label="Max weight per asset (e.g. 0.30)")
-    result = ft.Text()
-
-    def submit(e):
-        r = requests.post(API_URL, data={"Risk_level": risk.value, "max_weight": max_w.value})
-        result.value = r.text
-        page.update()
-
-    page.add(risk, max_w, ft.ElevatedButton("Optimize", on_click=submit), result)
-
-ft.app(target=main, view=ft.AppView.WEB_BROWSER, port=8550)
+# terminal 2: Flet frontend
+$env:API_URL = "http://localhost:8000/optimize-portfolio"
+..\.venv\Scripts\python.exe frontend.py
 ```
 
-- Deploy Flet as a separate container/web app; configure `API_URL` via environment variable.
+Open `http://localhost:8550` in a browser. For deployment, set `API_URL` to the public HTTPS endpoint and run the Flet app as a separate container/web app.
 
 ### 3) Containerization (Docker)
 
