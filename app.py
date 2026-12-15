@@ -13,6 +13,16 @@ app = FastAPI(title="Portfolio Optimizer")
 DEFAULT_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ytd_2026_daily_returns.csv")
 
 
+@app.get("/")
+def root():
+    return {
+        "service": "Portfolio Optimizer",
+        "docs": "/docs",
+        "health": "/health",
+        "optimize": "POST /optimize-portfolio",
+    }
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
