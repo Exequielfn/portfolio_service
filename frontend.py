@@ -222,5 +222,6 @@ def main(page: ft.Page):
 
 
 if __name__ == "__main__":
-    # Web frontend for deployment; override with env if needed later.
-    ft.run(main, view=ft.AppView.WEB_BROWSER, port=8550)
+    # Web frontend for deployment (Render/local). Binds to $PORT when provided.
+    port = int(os.getenv("PORT", "8550"))
+    ft.run(main, view=ft.AppView.WEB_BROWSER, host="0.0.0.0", port=port)
