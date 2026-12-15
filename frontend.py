@@ -67,7 +67,7 @@ def main(page: ft.Page):
         page.update()
 
     picker = ft.FilePicker(on_result=on_pick)
-    page.overlay.append(picker)
+    page.services.append(picker)
 
     def pick_file(_):
         picker.pick_files(allow_multiple=False, allowed_extensions=["csv"])
