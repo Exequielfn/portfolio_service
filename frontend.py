@@ -157,7 +157,7 @@ def main(page: ft.Page):
             ],
             spacing=4,
         ),
-        padding=ft.padding.only(bottom=8),
+        padding=ft.Padding(left=0, top=0, right=0, bottom=8),
     )
 
     input_panel = ft.Container(
@@ -186,7 +186,7 @@ def main(page: ft.Page):
             spacing=10,
         ),
         bgcolor=BG,
-        border=ft.border.all(1, BORDER),
+        border=ft.Border.all(1, BORDER),
         border_radius=10,
         padding=20,
         width=520,
@@ -199,7 +199,7 @@ def main(page: ft.Page):
                 ft.Container(
                     content=output,
                     bgcolor=BLUE_SOFT,
-                    border=ft.border.all(1, BORDER),
+                    border=ft.Border.all(1, BORDER),
                     border_radius=8,
                     padding=14,
                     width=700,
@@ -208,7 +208,7 @@ def main(page: ft.Page):
             spacing=10,
         ),
         bgcolor=BG,
-        border=ft.border.all(1, BORDER),
+        border=ft.Border.all(1, BORDER),
         border_radius=10,
         padding=20,
         expand=True,
@@ -222,6 +222,7 @@ def main(page: ft.Page):
 
 
 if __name__ == "__main__":
-    # Web frontend for deployment (Render/local). Binds to $PORT when provided.
+    # Local/dev: opens web browser. On Render use the CLI command from README.
     port = int(os.getenv("PORT", "8550"))
     ft.run(main, view=ft.AppView.WEB_BROWSER, host="0.0.0.0", port=port)
+
