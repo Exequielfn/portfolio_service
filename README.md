@@ -103,9 +103,6 @@ Values are daily returns (decimal), not prices.
 - If `Risk_level` is below the minimum feasible volatility, or `max_weight * n_assets < 1`, the API returns a `400` with a clear message.
 - No auth, persistence, or rate limiting (minimal service).
 
-## Proposed production architecture
-
-Goal: make the optimizer available as a scalable, secure, and observable service for clients.
 
 ### High-level architecture
 
@@ -121,18 +118,6 @@ flowchart LR
     K8S --> API
 ```
 
-### Components
-
-| Component | Responsibility | Suggested tech |
-|---|---|---|
-| API service | Portfolio optimization (`/optimize-portfolio`, `/health`) | FastAPI + Uvicorn/Gunicorn (current code) |
-| Frontend | User form (risk, max weight, CSV upload), results table/chart | **Flet** (Python) as web app, calling the API over HTTPS |
-| API gateway / ingress | TLS, routing, rate limiting, auth | NGINX Ingress / GCP API Gateway / Cloud Endpoints |
-| Object storage (optional) | Store uploaded/curated return datasets | GCS (Google Cloud Storage) / S3 |
-| Container registry | Versioned images | Artifact Registry (GCP) / GHCR |
-| Orchestration | Deploy, scale, heal | GKE (Kubernetes) or Cloud Run |
-| CI/CD | Build, test, deploy | GitHub Actions / Cloud Build |
-| Observability | Metrics, logs, traces, alerts | Cloud Monitoring + Cloud Logging, Prometheus/Grafana, OpenTelemetry |
 
 ### 1) API service (backend)
 
@@ -256,4 +241,4 @@ Pipeline (GitHub Actions or Cloud Build) on every push/PR:
 
 # CONCLUSION
 
-So the desition for the stack proposed for the project has a very simple reason: It´s the most fast and the most efficient arquitecture for this kind of projects without lose quality.
+So the decision for the stack proposed for the project has a very simple reason: It´s the most fast and the most efficient architecture for this kind of projects without lose quality.
