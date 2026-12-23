@@ -142,7 +142,7 @@ def main(page: ft.Page):
             [
                 ft.Text("portfolio-optimizer$", size=14, color=BLUE, font_family=MONO, weight=ft.FontWeight.BOLD),
                 ft.Text(
-                    "Markowitz mean-variance optimizer  |  white/blue terminal UI",
+                    "Markowitz mean-variance optimizer",
                     size=20,
                     color=TEXT,
                     weight=ft.FontWeight.W_600,
